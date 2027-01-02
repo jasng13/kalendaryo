@@ -29,11 +29,11 @@
       </details>
       <details id="internet">
         <summary>Does it need internet?</summary>
-        <p>Only to download it. After that, the dates, holidays, moon phases and tides are all worked out on your phone.</p>
+        <p>Only to download it, and for the weather. On Android the weather is off until you turn it on in the Kalendaryo app, and while it is off the app does not use the internet. The dates, holidays, moon phases and tides are all worked out on your phone. Without internet, the weather is left out after a while.</p>
       </details>
       <details id="battery">
         <summary>Will it drain my battery?</summary>
-        <p>It should use very little. On Android it updates at midnight, when an event ends and when your calendar changes. On iPhone it asks for an update about every 30 minutes, and iOS decides when that happens.</p>
+        <p>It should use very little. On Android it updates at midnight, when an event ends, when your calendar changes, and about once an hour for the weather if you turned that on. On iPhone it asks for an update about every 30 minutes, and iOS decides when that happens.</p>
       </details>
       <details id="lock-screen">
         <summary>Can I put it on my lock screen or watch?</summary>
@@ -44,11 +44,11 @@
       <h2>Privacy</h2>
       <details id="privacy">
         <summary>Can anyone see my calendar events?</summary>
-        <p>No. The widget reads your events on your phone to show them, and never sends them anywhere. The Android app does not even have permission to use the internet.</p>
+        <p>No. The widget reads your events and reminders on your phone to show them, and never sends them anywhere. For the weather, it asks Open-Meteo about the city you chose, which also lets it see your internet address, as any website does. On Android this happens only if you turn the weather on.</p>
       </details>
       <details id="permission">
         <summary>Do I have to allow calendar access?</summary>
-        <p>No. Without it you still get the calendar, holidays, moon phases and tides, just not your own events.</p>
+        <p>No. Without it you still get the calendar, holidays, moon phases and tides, just not your own events. On iPhone, reminders have their own permission, and you can turn down either one.</p>
       </details>
     </section>
     <section>
@@ -59,7 +59,11 @@
       </details>
       <details id="two-events">
         <summary>Why do I only see two events?</summary>
-        <p>Medium and large have room for the next two events of the day. Small shows none. Tap the widget to open your calendar and see the rest.</p>
+        <p>Medium and large have room for the next two events of the day. Small shows none. On iPhone, a reminder can take the place of the second event, except on large, which has a third line on days that are not holidays. Tap the widget to open your calendar and see the rest.</p>
+      </details>
+      <details id="reminders">
+        <summary>Can it show my reminders?</summary>
+        <p>On iPhone, yes: unfinished ones from Apple’s Reminders app, on the day they are due. On Android, not yet. Google Tasks and other reminder apps do not share their lists with widgets like this one, so add the reminder as an event in your calendar and it will show.</p>
       </details>
       <details id="holidays">
         <summary>Which holidays are included?</summary>
@@ -93,7 +97,7 @@
       <h2>Android</h2>
       <details id="safe">
         <summary>Is the Android app safe to install?</summary>
-        <p>Yes. It asks for one permission, to read your calendar, and without permission to use the internet it cannot send your events anywhere. Your phone checks it too: Google Play Protect, which is on by default, scans apps for harmful behavior when you install them and regularly afterwards, even apps from outside Google Play. Download Kalendaryo only from this website.</p>
+        <p>Yes. It asks for one permission, to read your calendar, and never sends your events anywhere. It uses the internet only for the weather, if you turn that on. Your phone checks it too: Google Play Protect, which is on by default, scans apps for harmful behavior when you install them and regularly afterwards, even apps from outside Google Play. Download Kalendaryo only from this website.</p>
       </details>
       <details id="antivirus">
         <summary>What if Play Protect or my antivirus shows a warning?</summary>
@@ -105,7 +109,7 @@
       </details>
       <details id="update-android">
         <summary>How do I update the Android app?</summary>
-        <p>Download it again from this website and install it over the old one. Your widget and city stay as they are.</p>
+        <p>Download it again from this website and install it over the old one. Your widget and city stay as they are. Since version 1.7 it can also show the weather, which stays off until you turn it on in the app.</p>
       </details>
     </section>
     <section>
@@ -116,7 +120,7 @@
       </details>
       <details id="update-iphone">
         <summary>How do I update it on iPhone?</summary>
-        <p>Tap Copy the script on the <a href="./#iphone">main page</a>. In Scriptable, open your Kalendaryo script, select all the old text and paste the new one over it. Your widget updates by itself.</p>
+        <p>Tap Copy the script on the <a href="./#iphone">main page</a>. In Scriptable, open your Kalendaryo script, select all the old text and paste the new one over it. Tap the play button once, in case it asks for new access, such as to your reminders. Your widget then updates by itself.</p>
       </details>
       <details id="cut-off">
         <summary>Why does the calendar stop before the right edge?</summary>

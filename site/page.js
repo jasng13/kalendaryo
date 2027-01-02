@@ -4,17 +4,20 @@ const colour = (red) => (red ? "red" : "navy");
 const event = (text) => `<p class="event">${text}</p>`;
 const SAMPLE_EVENTS = ["3:00 PM  Dentist", "7:00 PM  Dinner with Lola"];
 const CITY = cityNamed("", SKY);
+// Partly cloudy: a sample, like the events.
+const WEATHER = '<span class="weather"><svg viewBox="0 0 24 24" role="img" aria-label="Partly cloudy"><g transform="translate(8 -1) scale(.62)"><circle cx="12" cy="12" r="5"/><path d="M12 4.700v-2M12 19.300v2M4.700 12h-2M19.300 12h2M6.800 6.800L5.400 5.400M17.200 6.800l1.400-1.400M6.800 17.200l-1.400 1.400M17.200 17.200l1.400 1.400"/></g><path d="M5.650 21.150a4.370 4.370 0 0 1-.47-8.700A5.700 5.700 0 0 1 16.100 13.840 3.800 3.800 0 0 1 15.630 21.150z" stroke="none"/></svg>31°</span>';
 const moon = (phase) => (phase < 0 ? "" : `<i class="moon phase-${phase}" role="img" aria-label="${MOONS[phase]}"></i>`);
 
 const button = (by, name, text) => `<button type="button" data-go="${by}" aria-label="${name}">${text}</button>`;
 
 function band(day, small, browsing) {
   const year = `<span class="year">${day.year}</span>`;
+  const last = small || browsing ? year : `<span class="year">${WEATHER}</span>`;
   const name = small ? day.month.slice(0, 3) : day.month;
   const month = small && browsing
     ? `<button type="button" class="month" data-go="0" aria-label="${day.month}, back to today">${name}</button>`
     : `<span class="month">${name}</span>`;
-  return `<div class="band">${small ? "" : year}${month}${year}</div>`;
+  return `<div class="band">${small ? "" : year}${month}${last}</div>`;
 }
 
 const cells = (tide) => `<td>${clock(tide)}</td><td>${metres(tide)}</td>`;
@@ -65,7 +68,7 @@ function draw(widget, date) {
       const notes = browsing ? saying : SAMPLE_EVENTS.map(event).join("");
       body = `<div class="columns">${body}<div class="side"><div class="notes">${notes}</div>${tideTable(tides, title, true)}${buttons}</div></div>`;
     } else {
-      body = `<div class="columns">${previous}${body}${next}${moon(phase)}</div><div class="day-tides"><div>High ${clock(dayTide(tides.high))}&ensp;${metres(dayTide(tides.high))}</div><div class="red">Low ${clock(dayTide(tides.low))}&ensp;${metres(dayTide(tides.low))}</div></div>`;
+      body = `<div class="columns">${previous}${body}${next}${moon(phase)}${browsing ? "" : WEATHER}</div><div class="day-tides"><div>High ${clock(dayTide(tides.high))}&ensp;${metres(dayTide(tides.high))}</div><div class="red">Low ${clock(dayTide(tides.low))}&ensp;${metres(dayTide(tides.low))}</div></div>`;
     }
   }
   widget.innerHTML = band(day, kind === "small", browsing) + body;

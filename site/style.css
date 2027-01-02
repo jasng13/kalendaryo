@@ -122,7 +122,10 @@ h3 { font-family: var(--slab); font-weight: 400; font-size: 1.25rem; }
 .phase { display: flex; justify-content: center; align-items: center; gap: calc(4 * var(--u)); color: var(--red); font-weight: 700; font-size: calc(12 * var(--u)); }
 .phase .moon { width: calc(16 * var(--u)); height: calc(16 * var(--u)); }
 .small .columns { position: relative; }
-.small .moon { position: absolute; top: calc(5 * var(--u)); right: calc(7 * var(--u)); width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
+.weather svg { width: calc(20 * var(--u)); height: calc(20 * var(--u)); margin-right: calc(4 * var(--u)); vertical-align: -0.2em; fill: currentColor; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.small .weather { position: absolute; top: calc(4 * var(--u)); right: 0; width: calc(32 * var(--u)); font-size: calc(10 * var(--u)); font-weight: 700; line-height: 1.1; text-align: center; }
+.small .weather svg { display: block; width: calc(16 * var(--u)); height: calc(16 * var(--u)); margin: 0 auto; }
+.small .moon { position: absolute; top: calc(5 * var(--u)); left: calc(7 * var(--u)); width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
 .saying { font-weight: 700; }
 .medium .saying { font-size: calc(12 * var(--u)); line-height: 1.2; }
 .meaning { line-height: 1.2; font-size: calc(13 * var(--u)); font-style: italic; }
